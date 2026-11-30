@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>North Star Christmas List</title>
+  <meta name="theme-color" content="#F4EFE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1410" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Christmas">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z' fill='%239A2E25'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F4EFE5;
+      --surface: #FBF8F1;
+      --ink: #1D1C18;
+      --muted: #6F6A5F;
+      --faint: #9F998B;
+      --line: #E2D9C7;
+      --green: #21402F;
+      --red: #9A2E25;
+      --brass: #93733F;
+      --btn: #21402F;
+      --btn-ink: #F7F3EA;
+      --hover: rgba(33, 64, 47, 0.05);
+      --scrim: rgba(20, 24, 21, 0.45);
+      --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, 'SF Mono', 'Geist Mono', Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0D1410;
+        --surface: #131C16;
+        --ink: #ECE6D8;
+        --muted: #A39D8E;
+        --faint: #6F6B60;
+        --line: #243128;
+        --green: #8DB89C;
+        --red: #D9655A;
+        --brass: #CBA86C;
+        --btn: #ECE6D8;
+        --btn-ink: #0D1410;
+        --hover: rgba(236, 230, 216, 0.04);
+        --scrim: rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    /* Top bar */
+    .top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 12px; }
+    .mark { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+    .mark svg { color: var(--red); flex: none; }
+    .back { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 12px 0 14px;
+      border: 1px solid var(--line); border-radius: 999px; background: transparent;
+      font-size: 14px; font-weight: 600;
+    }
+    .chip svg { color: var(--muted); }
+
+    /* Hero */
+    .hero { padding: 30px 0 18px; }
+    .hero-home { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; }
+    .hero-home .countdown { margin: 0; }
+    .eyebrow { margin: 0 0 10px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .display { margin: 0; font: 400 clamp(48px, 13vw, 76px)/0.95 var(--serif); letter-spacing: -0.01em; }
+    .display em { color: var(--red); }
+    .person-name { font-size: clamp(42px, 11vw, 64px); }
+    .countdown { margin: 14px 0 0; color: var(--muted); font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .ribbon { height: 7px; border-top: 2px solid var(--green); border-bottom: 2px solid var(--red); margin: 4px 0 0; }
+
+    /* Sections */
+    .section { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .section:last-of-type { border-bottom: 0; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .label { margin: 0; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .count { color: var(--faint); font: 500 12px var(--mono); }
+    .lede { margin: 0 0 18px; color: var(--muted); }
+    .lede strong { color: var(--ink); font-weight: 600; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 0 20px;
+      border: 1px solid transparent; border-radius: 10px;
+      font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    }
+    .btn-primary { background: var(--btn); color: var(--btn-ink); }
+    .btn-ghost { background: transparent; border-color: var(--line); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn[disabled] { opacity: 0.55; cursor: default; }
+    .text-btn { padding: 4px 0; border: 0; background: none; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .text-btn.danger { color: var(--red); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Family rows */
+    .household { margin: 22px 0 4px; font: italic 400 22px/1.2 var(--serif); color: var(--ink); }
+    .household:first-child { margin-top: 0; }
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .rows li:first-child .row { border-top: 0; }
+    .row-name { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; }
+    .row-meta { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .row-chev { color: var(--faint); flex: none; }
+    .tag { display: inline-block; margin-left: 8px; padding: 2px 7px; border: 1px solid currentColor; border-radius: 4px; color: var(--brass); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 2px; }
+    .tag-quiet { color: var(--faint); }
+
+    /* Home: summary cards and household columns */
+    .wrap-wide { max-width: 640px; }
+    .summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 22px 0 30px; }
+    .card {
+      display: flex; flex-direction: column; gap: 14px;
+      padding: 18px 20px 20px;
+      border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+    }
+    .card .section-head { margin-bottom: 0; }
+    .card-body { flex: 1; }
+    .card-big { margin: 0; font: 400 34px/1.05 var(--serif); letter-spacing: -0.005em; overflow-wrap: anywhere; }
+    .card-kicker { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+    .card-note { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .card-fine { margin: 6px 0 0; color: var(--faint); font-size: 12px; }
+    .btn-sm { min-height: 38px; padding: 0 15px; border-radius: 9px; font-size: 14px; }
+    .mini { list-style: none; margin: 0; padding: 0; }
+    .mini a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .mini li:first-child a { border-top: 0; padding-top: 0; }
+    .mini-title { min-width: 0; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mini-meta { flex: none; color: var(--muted); font-size: 13px; }
+    .family { padding-bottom: 8px; }
+    .households { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .household-card { padding: 16px 20px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .household-card .household { margin: 0 0 2px; font-size: 21px; }
+    .household-card .row { padding: 11px 0; }
+    .household-card .row-name { font-size: 16px; }
+    @media (min-width: 720px) {
+      .wrap-wide { max-width: 860px; }
+      .summary { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      .households { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1040px) {
+      .wrap-wide { max-width: 1120px; padding-left: 32px; padding-right: 32px; }
+      .households { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Notes */
+    .note { margin: 0 0 16px; padding: 12px 14px; border-left: 2px solid var(--brass); background: var(--surface); color: var(--muted); font-size: 14px; }
+    .note strong { color: var(--ink); }
+
+    /* Items */
+    .items { list-style: none; margin: 0; padding: 0; }
+    .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .item:first-child { border-top: 0; }
+    .item.editing { display: block; }
+    .item-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+    .star { color: var(--brass); margin-right: 6px; }
+    .item-meta { margin: 4px 0 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+    .price { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+    .item-link { display: inline-block; margin-top: 6px; color: var(--green); font-size: 14px; font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .is-taken .item-body { opacity: 0.5; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 36px; padding: 0 14px;
+      border: 1px solid var(--ink); border-radius: 999px; background: transparent;
+      font-size: 13px; font-weight: 700; white-space: nowrap;
+    }
+    .pill-on { background: var(--green); border-color: var(--green); color: var(--btn-ink); }
+    @media (prefers-color-scheme: dark) { .pill-on { color: #0D1410; } }
+    .pill-taken { border-color: transparent; padding: 0; color: var(--faint); font-weight: 600; }
+    .empty { padding: 28px 0 8px; color: var(--muted); }
+    .empty p { margin: 0 0 6px; }
+
+    /* Forms */
+    .panel { margin: 0 0 20px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .item .panel { margin: 0; }
+    .field { display: block; margin-bottom: 14px; }
+    .field > span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+    .field em { font-style: normal; font-weight: 500; color: var(--faint); }
+    .input, .field input, .field textarea {
+      display: block; width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line); border-radius: 8px;
+      background: var(--bg);
+      font-size: 16px; line-height: 1.4;
+    }
+    .field textarea { resize: vertical; min-height: 64px; }
+    .input:focus, .field input:focus, .field textarea:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
+    .field-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+    .check { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-bottom: 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+    .form-error { margin: 0 0 12px; color: var(--red); font-size: 14px; font-weight: 600; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .form-actions .text-btn { margin-left: auto; }
+
+    /* Who + gate */
+    .names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .name-btn {
+      min-height: 54px; padding: 0 16px;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+      font-size: 16px; font-weight: 600; text-align: left;
+    }
+    .name-btn.is-me { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+    .name-group + .name-group { margin-top: 26px; }
+    .gate { display: flex; gap: 10px; }
+    .gate .input { flex: 1; min-width: 0; }
+
+    /* Status */
+    .center { min-height: 70vh; display: grid; place-items: center; text-align: center; }
+    .center .star-mark { color: var(--red); }
+    .center p { color: var(--muted); }
+
+    /* Footer */
+    .foot { padding: 36px 0 8px; text-align: center; }
+    .verse { margin: 0 0 18px; font: italic 400 19px/1.35 var(--serif); color: var(--muted); }
+    .verse span { display: block; margin-top: 4px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); font-style: normal; }
+    .foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 20px; }
+
+    /* Modal + toast */
+    .modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: var(--scrim); }
+    .modal-card { width: 100%; max-width: 420px; padding: 24px; border-radius: 14px; background: var(--surface); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }
+    .modal-card h2 { margin: 0 0 8px; font: 400 30px/1.1 var(--serif); }
+    .modal-card p { margin: 0 0 22px; color: var(--muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 30;
+      max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 999px;
+      background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600;
+      opacity: 0; pointer-events: none; transform: translate(-50%, 8px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.error { background: var(--red); color: #fff; }
+
+    @media (hover: hover) {
+      .row:hover { background: var(--hover); box-shadow: 0 0 0 8px var(--hover); }
+      .pill:hover { background: var(--hover); }
+      .pill-on:hover { background: var(--green); opacity: 0.9; }
+      .btn-primary:hover { opacity: 0.9; }
+      .btn-ghost:hover, .chip:hover, .name-btn:hover { border-color: var(--ink); }
+      .text-btn:hover { color: var(--ink); }
+    }
+    @media (min-width: 560px) {
+      .names { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .modal { place-items: center; }
+    }
+    @media (max-width: 559px) {
+      .modal { align-items: end; }
+      .modal-card { border-radius: 16px 16px 12px 12px; }
+    }
+    @media (max-width: 370px) {
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      .item { grid-template-columns: minmax(0, 1fr); }
+      .item-actions { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <div class="center"><p>Loading…</p></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="text-align:center">This app needs JavaScript.</p></noscript>
+
+  <script>
+    // The Apps Script web app (ending in /exec). Used when this page is hosted on its own
+    // (your own domain). When Apps Script serves the page, google.script.run is used instead.
+    const API_URL = '';
+
+    const STAR = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z" fill="currentColor"/></svg>';
+    const CHEV = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const DOWN = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    const $app = document.getElementById('app');
+
+    const store = {
+      get(key) { try { return localStorage.getItem('xmas.' + key) || ''; } catch (e) { return ''; } },
+      set(key, value) {
+        try { value ? localStorage.setItem('xmas.' + key, value) : localStorage.removeItem('xmas.' + key); } catch (e) { /* storage blocked */ }
+      },
+    };
+
+    // The family code is remembered for a day per device, then asked for again.
+    const CODE_TTL_MS = 24 * 60 * 60 * 1000;
+    function rememberedCode() {
+      const savedAt = Number(store.get('codeAt')) || 0;
+      if (Date.now() - savedAt < CODE_TTL_MS) return store.get('code');
+      store.set('code', '');
+      store.set('codeAt', '');
+      return '';
+    }
+
+    const state = {
+      code: rememberedCode(),
+      me: store.get('me'),
+      data: null,
+      needCode: false,
+      codeError: '',
+      fatal: '',
+      editing: null, // item id, or 'new'
+      lastLoad: 0,
+    };
+
+    // ------------------------------------------------------------ server
+
+    function call(action, payload) {
+      if (state.code) state.code = rememberedCode(); // a tab left open past a day asks again
+      const req = Object.assign({ action: action, code: state.code, me: state.me }, payload || {});
+      const run = window.google && google.script && google.script.run;
+      let request;
+      if (run) {
+        request = new Promise((resolve, reject) => {
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).api(req);
+        });
+      } else if (API_URL) {
+        request = fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(req),
+        }).then(res => {
+          if (!res.ok) throw new Error('Could not reach the list.');
+          return res.json();
+        });
+      } else {
+        return Promise.reject(new Error('Setup needed: set API_URL in Index.html.'));
+      }
+      return request.then(res => {
+        if (!res || !res.ok) throw new Error((res && res.error) || 'Something went wrong.');
+        return res.data;
+      }, err => {
+        throw new Error((err && err.message) || 'Could not reach the list.');
+      });
+    }
+
+    function load(opts) {
+      const quiet = opts && opts.quiet;
+      return call('load').then(data => {
+        state.data = data;
+        state.lastLoad = Date.now();
+        state.needCode = false;
+        state.fatal = '';
+        if (state.me && data.me !== state.me) setMe('');
+        render();
+      }).catch(err => {
+        if (err.message === 'BAD_CODE') {
+          state.needCode = true;
+          state.codeError = state.code ? "That's not it. Try again." : '';
+          render();
+        } else if (quiet) {
+          toast('Could not refresh. Check your connection.', true);
+        } else {
+          state.fatal = err.message;
+          render();
+        }
+      });
+    }
+
+    // ------------------------------------------------------------ helpers
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+    function possessive(name) { return name + (/s$/i.test(name) ? '’' : '’s'); }
+    function joinNames(names) {
+      if (names.length < 2) return names.join('');
+      return names.slice(0, -1).join(', ') + (names.length > 2 ? ',' : '') + ' and ' + names[names.length - 1];
+    }
+    function host(link) {
+      try { return new URL(link).hostname.replace(/^www\./, ''); } catch (e) { return 'Link'; }
+    }
+    function safeLink(link) { return /^https?:\/\//i.test(link || '') ? link : ''; }
+
+    function person(id) { return state.data.people.find(p => p.id === id) || null; }
+    function me() { return person(state.me); }
+    function itemsFor(id) { return state.data.items.filter(i => i.owner === id); }
+    function householdName(p) { return state.data.households[p.household].name; }
+    function canEdit(owner) {
+      const m = me();
+      if (!m || !owner) return false;
+      if (state.data.admin) return true;
+      return m.id === owner.id || (!m.kid && owner.kid && m.household === owner.household);
+    }
+    function setMe(id) { state.me = id; store.set('me', id); }
+
+    function countdown() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.round((new Date(now.getFullYear(), 11, 25) - today) / 86400000);
+      if (days > 1) return days + ' days to go';
+      if (days === 1) return 'Christmas Eve';
+      if (days === 0) return 'Merry Christmas';
+      return 'See you next year';
+    }
+
+    function route() {
+      const parts = location.hash.replace(/^#\/?/, '').split('/');
+      return { view: parts[0] || 'home', id: decodeURIComponent(parts[1] || '') };
+    }
+    function go(path) {
+      const hash = '#/' + path;
+      if (location.hash === hash) render();
+      else location.hash = hash;
+    }
+
+    // ------------------------------------------------------------ views
+
+    function render() {
+      let html;
+      let wide = false;
+      if (state.fatal) html = viewError();
+      else if (state.needCode) html = viewGate();
+      else if (!state.data) html = viewLoading();
+      else {
+        const r = route();
+        if (!me() || r.view === 'who') html = viewWho();
+        else if (r.view === 'p' && person(r.id)) html = viewPerson(person(r.id));
+        else { html = viewHome(); wide = true; }
+      }
+      $app.className = 'wrap' + (wide ? ' wrap-wide' : '');
+      $app.innerHTML = html;
+      const focus = $app.querySelector('[data-autofocus]');
+      if (focus) focus.focus();
+    }
+
+    function topBar(left) {
+      const m = me();
+      return '<header class="top">' + left +
+        (m ? '<button class="chip" data-action="switch" aria-label="Switch person">' + esc(m.first) + DOWN + '</button>' : '') +
+        '</header>';
+    }
+    function markLink() { return '<a class="mark" href="#/" data-go="">' + STAR + 'North Star</a>'; }
+
+    function viewLoading() {
+      return '<div class="center"><div><span class="star-mark">' + STAR + '</span><p>Gathering the lists…</p></div></div>';
+    }
+
+    function viewError() {
+      return '<div class="center"><div>' +
+        '<h1 class="display" style="font-size:44px">Hmm.</h1>' +
+        '<p>' + esc(state.fatal) + '</p>' +
+        '<button class="btn btn-primary" data-action="retry">Try again</button>' +
+        '</div></div>';
+    }
+
+    function viewGate() {
+      return '<section class="hero">' +
+        '<p class="eyebrow">North Star</p>' +
+        '<h1 class="display">Christmas</h1>' +
+        '<p class="countdown">' + countdown() + '</p>' +
+        '</section><div class="ribbon"></div>' +
+        '<section class="section">' +
+        '<p class="lede">Enter the shared family password to see the lists.</p>' +
+        '<form class="gate" data-form="code">' +
+        '<input class="input" type="password" name="code" aria-label="Family password" placeholder="Family password" autocomplete="current-password" required autocapitalize="none" autocorrect="off" spellcheck="false" data-autofocus>' +
+        '<button class="btn btn-primary" type="submit">Continue</button>' +
+        '</form>' +
+        (state.codeError ? '<p class="form-error" style="margin-top:12px">' + esc(state.codeError) + '</p>' : '') +
+        '</section>';
+    }
+
+    function viewWho() {
+      const d = state.data;
+      const groups = d.households.map(h => {
+        const names = h.members.map(id => {
+          const p = person(id);
+          return '<button class="name-btn' + (p.id === state.me ? ' is-me' : '') + '" data-action="pick" data-id="' + esc(p.id) + '">' + esc(p.first) + '</button>';
+        }).join('');
+        return '<div class="name-group"><h3 class="household">' + esc(h.name) + '</h3><div class="names">' + names + '</div></div>';
+      }).join('');
+      return topBar(markLink()) +
+        '<section class="hero">' +
+        '<h1 class="display">Christmas <em>' + esc(d.season) + '</em></h1>' +
+        '<p class="countdown">' + countdown() + '</p>' +
+        '</section><div class="ribbon"></div>' +
+        '<section class="section">' +
+        '<p class="lede"><strong>Who’s this?</strong> Tap your name. This device will remember you.</p>' +
+        groups +
+        '</section>';
+    }
+
+    function viewHome() {
+      const d = state.data;
+      const m = me();
+      const mine = itemsFor(m.id);
+      const kids = d.people.filter(p => p.kid && !m.kid && p.household === m.household);
+      const ex = d.exchange || {};
+      const cards = [];
+
+      // Your list
+      const note = d.admin ? 'As admin, you can add to anyone’s list.'
+        : kids.length ? 'You can also add to ' + joinNames(kids.map(k => k.first)) + (kids.length > 1 ? '’s lists.' : '’s list.')
+        : mine.length ? 'Links, sizes, and colors help.' : 'Add a few ideas so people know what to get you.';
+      cards.push(card('Your list', '',
+        '<p class="card-big">' + plural(mine.length, 'idea') + '</p><p class="card-note">' + esc(note) + '</p>',
+        '<a class="btn btn-primary btn-sm" href="#/p/' + esc(m.id) + '" data-go="p/' + esc(m.id) + '">' + (mine.length ? 'Open your list' : 'Start your list') + '</a>'));
+
+      // Adult exchange
+      if (!m.kid) {
+        if (ex.drawn && ex.recipient) {
+          const r = person(ex.recipient);
+          cards.push(card('Adult exchange', '',
+            '<p class="card-kicker">You’re buying for</p><p class="card-big big-name">' + esc(r ? r.name : ex.recipient) + '</p>',
+            '<a class="btn btn-primary btn-sm" href="#/p/' + esc(ex.recipient) + '" data-go="p/' + esc(ex.recipient) + '">See ' + esc(r ? possessive(r.first) : 'their') + ' list</a>' +
+            '<span class="card-fine">Keep it quiet.</span>'));
+        } else {
+          cards.push(card('Adult exchange', '',
+            '<p class="card-note">Each adult buys for one other adult. Nobody gets themselves or their spouse, and everyone sees only their own name.</p>',
+            '<button class="btn btn-primary btn-sm" data-action="draw">Draw names</button>'));
+        }
+      }
+
+      // What I've claimed
+      const getting = d.items.filter(i => i.claimedBy === m.id);
+      if (getting.length) {
+        const shown = getting.slice(0, 4);
+        cards.push(card('You’re getting', String(getting.length),
+          '<ul class="mini">' + shown.map(i => {
+            const p = person(i.owner);
+            return '<li><a href="#/p/' + esc(i.owner) + '" data-go="p/' + esc(i.owner) + '"><span class="mini-title">' + esc(i.title) + '</span>' +
+              '<span class="mini-meta">for ' + esc(p ? p.first : i.owner) + '</span></a></li>';
+          }).join('') + '</ul>' +
+          (getting.length > shown.length ? '<p class="card-fine">and ' + (getting.length - shown.length) + ' more</p>' : ''),
+          '', 'getting'));
+      }
+
+      // The family
+      const family = '<section class="family">' +
+        '<div class="section-head"><h2 class="label">The family</h2><span class="count">' + plural(d.items.length, 'idea') + '</span></div>' +
+        '<div class="households">' + d.households.map(h => '<div class="household-card"><h3 class="household">' + esc(h.name) + '</h3><ul class="rows">' +
+          h.members.map(id => personRow(person(id), ex)).join('') + '</ul></div>').join('') + '</div>' +
+        '</section>';
+
+      return topBar(markLink()) +
+        '<section class="hero hero-home">' +
+        '<h1 class="display">Christmas <em>' + esc(d.season) + '</em></h1>' +
+        '<p class="countdown">' + countdown() + '</p>' +
+        '</section><div class="ribbon"></div>' +
+        '<div class="summary">' + cards.join('') + '</div>' +
+        family + footer(ex);
+    }
+
+    function card(label, count, body, foot, extraClass) {
+      return '<section class="card' + (extraClass ? ' ' + extraClass : '') + '">' +
+        '<div class="section-head"><h2 class="label">' + label + '</h2>' + (count ? '<span class="count">' + esc(count) + '</span>' : '') + '</div>' +
+        '<div class="card-body">' + body + '</div>' +
+        (foot ? '<div class="card-foot">' + foot + '</div>' : '') +
+        '</section>';
+    }
+
+    function personRow(p, ex) {
+      const items = itemsFor(p.id);
+      const isMe = p.id === state.me;
+      const taken = items.filter(i => i.claimedBy).length;
+      let meta = items.length ? plural(items.length, 'idea') : 'No ideas yet';
+      if (!isMe && taken) meta += ' · ' + taken + ' taken';
+      let tag = '';
+      if (isMe) tag = '<span class="tag tag-quiet">You</span>';
+      else if (ex && ex.recipient === p.id) tag = '<span class="tag">Your pick</span>';
+      return '<li><a class="row" href="#/p/' + esc(p.id) + '" data-go="p/' + esc(p.id) + '">' +
+        '<span class="row-name">' + esc(p.name) + tag + '</span>' +
+        '<span class="row-meta">' + meta + '</span>' +
+        '<span class="row-chev">' + CHEV + '</span></a></li>';
+    }
+
+    function footer(ex) {
+      const m = me();
+      return '<footer class="foot">' +
+        '<p class="verse">“Glory to God in the highest, and on earth peace.”<span>Luke 2:14</span></p>' +
+        '<div class="foot-links">' +
+        '<button class="text-btn" data-action="switch">Not ' + esc(m.first) + '? Switch</button>' +
+        (!m.kid && ex && ex.drawn ? '<button class="text-btn" data-action="redraw">Redraw names</button>' : '') +
+        '</div></footer>';
+    }
+
+    function viewPerson(p) {
+      const d = state.data;
+      const own = p.id === state.me;
+      const editable = canEdit(p);
+      const ex = d.exchange || {};
+      const items = itemsFor(p.id).slice().sort((a, b) => {
+        const ta = !own && a.claimedBy && a.claimedBy !== state.me ? 1 : 0;
+        const tb = !own && b.claimedBy && b.claimedBy !== state.me ? 1 : 0;
+        if (ta !== tb) return ta - tb;
+        if (a.top !== b.top) return a.top ? -1 : 1;
+        return a.createdAt - b.createdAt;
+      });
+      const taken = items.filter(i => i.claimedBy).length;
+
+      let notes = '';
+      if (own) notes += '<p class="note">Claims are hidden on your own list. No spoilers.</p>';
+      else if (ex.recipient === p.id) notes += '<p class="note"><strong>You drew ' + esc(p.first) + '</strong> in the adult exchange.</p>';
+      if (editable && !own) notes += '<p class="note">You can add to and edit ' + esc(possessive(p.first)) + ' list.</p>';
+
+      let add = '';
+      if (editable) {
+        add = state.editing === 'new'
+          ? '<div class="panel">' + itemForm(null) + '</div>'
+          : '<div class="actions" style="margin-bottom:12px"><button class="btn btn-primary" data-action="new">Add an idea</button></div>';
+      }
+
+      let list;
+      if (items.length) {
+        list = '<ul class="items">' + items.map(i => itemRow(i, p, own, editable)).join('') + '</ul>';
+      } else {
+        list = '<div class="empty"><p>Nothing here yet.</p>' +
+          (editable ? '<p>Add a few ideas. A link, a size, a color. The more specific, the easier.</p>' : '<p>Check back soon.</p>') +
+          '</div>';
+      }
+
+      let meta = plural(items.length, 'idea');
+      if (!own && taken) meta += ' · ' + taken + ' taken';
+
+      return topBar('<a class="back" href="#/" data-go="">' + '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Family</a>') +
+        '<section class="hero">' +
+        '<p class="eyebrow">' + esc(householdName(p)) + '</p>' +
+        '<h1 class="display person-name">' + esc(own ? 'Your list' : p.name) + '</h1>' +
+        '<p class="countdown">' + meta + '</p>' +
+        '</section><div class="ribbon"></div>' +
+        '<section class="section">' + notes + add + list + '</section>';
+    }
+
+    function itemRow(item, owner, own, editable) {
+      if (state.editing === item.id) {
+        return '<li class="item editing"><div class="panel">' + itemForm(item) + '</div></li>';
+      }
+      const mineClaim = item.claimedBy === state.me;
+      const taken = !own && item.claimedBy && !mineClaim;
+      let claim = '';
+      if (!own) {
+        if (mineClaim) {
+          claim = '<button class="pill pill-on" data-action="unclaim" data-id="' + esc(item.id) + '" aria-pressed="true" title="Tap to release">✓ You’re getting it</button>';
+        } else if (taken) {
+          const by = person(item.claimedBy);
+          claim = '<span class="pill pill-taken">' + esc(by ? by.first : 'Someone') + ' has it</span>';
+        } else {
+          claim = '<button class="pill" data-action="claim" data-id="' + esc(item.id) + '" aria-pressed="false">I’ll get this</button>';
+        }
+      }
+      const metaParts = [];
+      if (item.price) metaParts.push('<span class="price">' + esc(item.price) + '</span>');
+      if (item.notes) metaParts.push(esc(item.notes));
+      const link = safeLink(item.link);
+      return '<li class="item' + (taken ? ' is-taken' : '') + '">' +
+        '<div class="item-body">' +
+        '<p class="item-title">' + (item.top ? '<span class="star" title="Really wants this" aria-label="Really wants this">★</span>' : '') + esc(item.title) + '</p>' +
+        (metaParts.length ? '<p class="item-meta">' + metaParts.join(' · ') + '</p>' : '') +
+        (link ? '<a class="item-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(host(link)) + ' ↗</a>' : '') +
+        '</div>' +
+        (claim || editable ? '<div class="item-actions">' + claim +
+          (editable ? '<button class="text-btn" data-action="edit" data-id="' + esc(item.id) + '">Edit</button>' : '') +
+          '</div>' : '') +
+        '</li>';
+    }
+
+    function itemForm(item) {
+      const v = item || {};
+      return '<form data-form="item" data-id="' + esc(v.id || '') + '" novalidate>' +
+        '<label class="field"><span>What is it?</span>' +
+        '<input name="title" maxlength="140" value="' + esc(v.title) + '" placeholder="Wool beanie, charcoal" autocomplete="off" data-autofocus></label>' +
+        '<label class="field"><span>Link <em>optional</em></span>' +
+        '<input name="link" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" value="' + esc(v.link) + '" placeholder="Paste a link"></label>' +
+        '<div class="field-row">' +
+        '<label class="field"><span>Price <em>optional</em></span>' +
+        '<input name="price" maxlength="24" value="' + esc(v.price) + '" placeholder="$40" autocomplete="off"></label>' +
+        '<label class="check"><input type="checkbox" name="top"' + (v.top ? ' checked' : '') + '><span>Really want this</span></label>' +
+        '</div>' +
+        '<label class="field"><span>Notes <em>optional</em></span>' +
+        '<textarea name="notes" rows="2" maxlength="500" placeholder="Size, color, where to find it">' + esc(v.notes) + '</textarea></label>' +
+        '<p class="form-error" hidden></p>' +
+        '<div class="form-actions">' +
+        '<button class="btn btn-primary" type="submit">' + (v.id ? 'Save' : 'Add to list') + '</button>' +
+        '<button class="btn btn-ghost" type="button" data-action="cancel">' + (v.id ? 'Cancel' : 'Done') + '</button>' +
+        (v.id ? '<button class="text-btn danger" type="button" data-action="delete" data-id="' + esc(v.id) + '">Remove</button>' : '') +
+        '</div></form>';
+    }
+
+    // ------------------------------------------------------------ actions
+
+    function replaceItem(item) {
+      const list = state.data.items;
+      const i = list.findIndex(x => x.id === item.id);
+      if (i >= 0) list[i] = item; else list.push(item);
+    }
+
+    function toggleClaim(id, claiming) {
+      const item = state.data.items.find(i => i.id === id);
+      if (!item) return;
+      const before = item.claimedBy;
+      item.claimedBy = claiming ? state.me : '';
+      render();
+      call(claiming ? 'claim' : 'unclaim', { id: id }).then(updated => {
+        replaceItem(updated);
+        render();
+        toast(claiming ? 'Marked as yours.' : 'Released.');
+      }).catch(err => {
+        item.claimedBy = before;
+        toast(err.message, true);
+        load({ quiet: true });
+      });
+    }
+
+    function runDraw(redraw) {
+      const opts = redraw
+        ? { title: 'Redraw names?', body: 'Everyone gets a new person. Only do this if the family agrees. Anyone who already shopped will need to start over.', ok: 'Redraw', danger: true }
+        : { title: 'Draw names?', body: 'This sets the adult exchange for all ' + state.data.people.filter(p => !p.kid).length + ' adults. Each person will see only their own name.', ok: 'Draw names' };
+      confirmBox(opts).then(yes => {
+        if (!yes) return;
+        call('draw', { redraw: !!redraw }).then(ex => {
+          state.data.exchange = ex;
+          render();
+          window.scrollTo(0, 0);
+          toast('Names are drawn.');
+        }).catch(err => {
+          toast(err.message, true);
+          load({ quiet: true });
+        });
+      });
+    }
+
+    function submitItem(form) {
+      const fd = new FormData(form);
+      const id = form.dataset.id;
+      const payload = {
+        title: String(fd.get('title') || '').trim(),
+        link: String(fd.get('link') || '').trim(),
+        price: String(fd.get('price') || '').trim(),
+        notes: String(fd.get('notes') || '').trim(),
+        top: fd.get('top') === 'on',
+      };
+      const errorEl = form.querySelector('.form-error');
+      const submit = form.querySelector('[type="submit"]');
+      if (!payload.title) {
+        errorEl.textContent = 'Give it a name.';
+        errorEl.hidden = false;
+        form.querySelector('[name="title"]').focus();
+        return;
+      }
+      submit.disabled = true;
+      submit.textContent = 'Saving…';
+      const request = id
+        ? call('updateItem', Object.assign({ id: id }, payload))
+        : call('addItem', Object.assign({ owner: route().id }, payload));
+      request.then(item => {
+        replaceItem(item);
+        state.editing = id ? null : 'new';
+        render();
+        toast(id ? 'Saved.' : 'Added. Add another or tap Done.');
+      }).catch(err => {
+        errorEl.textContent = err.message;
+        errorEl.hidden = false;
+        submit.disabled = false;
+        submit.textContent = id ? 'Save' : 'Add to list';
+      });
+    }
+
+    function confirmBox(opts) {
+      return new Promise(resolve => {
+        const wrap = document.createElement('div');
+        wrap.className = 'modal';
+        wrap.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
+          '<h2 id="modal-title">' + esc(opts.title) + '</h2><p>' + esc(opts.body) + '</p>' +
+          '<div class="modal-actions"><button class="btn btn-ghost" data-m="no">Cancel</button>' +
+          '<button class="btn ' + (opts.danger ? 'btn-danger' : 'btn-primary') + '" data-m="yes">' + esc(opts.ok) + '</button></div></div>';
+        function done(value) {
+          wrap.remove();
+          document.removeEventListener('keydown', onKey);
+          resolve(value);
+        }
+        function onKey(e) { if (e.key === 'Escape') done(false); }
+        wrap.addEventListener('click', e => {
+          const b = e.target.closest('[data-m]');
+          if (b) done(b.dataset.m === 'yes');
+          else if (e.target === wrap) done(false);
+        });
+        document.addEventListener('keydown', onKey);
+        document.body.appendChild(wrap);
+        wrap.querySelector('[data-m="yes"]').focus();
+      });
+    }
+
+    let toastTimer;
+    function toast(message, isError) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.className = 'toast show' + (isError ? ' error' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = 'toast'; }, 2600);
+    }
+
+    // ------------------------------------------------------------ events
+
+    document.addEventListener('click', e => {
+      const nav = e.target.closest('[data-go]');
+      if (nav) {
+        e.preventDefault();
+        go(nav.dataset.go);
+        return;
+      }
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const id = el.dataset.id;
+      switch (el.dataset.action) {
+        case 'pick':
+          setMe(id);
+          state.data = null;
+          state.editing = null;
+          go('');
+          render();
+          load();
+          break;
+        case 'switch': go('who'); break;
+        case 'retry': state.fatal = ''; render(); load(); break;
+        case 'new': state.editing = 'new'; render(); break;
+        case 'edit': state.editing = id; render(); break;
+        case 'cancel': state.editing = null; render(); break;
+        case 'claim': toggleClaim(id, true); break;
+        case 'unclaim': toggleClaim(id, false); break;
+        case 'draw': runDraw(false); break;
+        case 'redraw': runDraw(true); break;
+        case 'delete':
+          confirmBox({ title: 'Remove this?', body: 'It comes off the list for everyone.', ok: 'Remove', danger: true }).then(yes => {
+            if (!yes) return;
+            call('deleteItem', { id: id }).then(() => {
+              state.data.items = state.data.items.filter(i => i.id !== id);
+              state.editing = null;
+              render();
+              toast('Removed.');
+            }).catch(err => toast(err.message, true));
+          });
+          break;
+      }
+    });
+
+    document.addEventListener('submit', e => {
+      const form = e.target;
+      e.preventDefault();
+      if (form.dataset.form === 'code') {
+        state.code = String(new FormData(form).get('code') || '');
+        store.set('code', state.code);
+        store.set('codeAt', String(Date.now()));
+        state.codeError = '';
+        state.needCode = false;
+        render();
+        load();
+      } else if (form.dataset.form === 'item') {
+        submitItem(form);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      state.editing = null;
+      render();
+      window.scrollTo(0, 0);
+    });
+
+    // Pick up other people's changes when you come back to the tab.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.data && state.me && !state.editing && Date.now() - state.lastLoad > 15000) {
+        load({ quiet: true });
+      }
+    });
+
+    render();
+    load();
+  </script>
+</body>
+</html>

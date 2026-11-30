@@ -1,0 +1,10 @@
+# Netlify publishes only the app page. Code.gs, the README, and dev/ stay private.
+[build]
+  command = "mkdir -p _site && cp Index.html _site/index.html"
+  publish = "_site"
+
+# Family lists: keep the site out of search engines.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
