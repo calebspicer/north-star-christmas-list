@@ -2,6 +2,17 @@
 
 One page for the whole family's Christmas lists, plus an adult name draw. Works on phones and computers. It runs on a Google Sheet and Apps Script, so there's no server to maintain and nothing to pay for.
 
+<img src="docs/home-desktop.png" alt="Home screen on a laptop: your list, the adult exchange, what you're getting, and every household's lists" width="100%">
+
+<p>
+  <img src="docs/who-phone.png" alt="Tap your name. No accounts." width="24%">
+  <img src="docs/home-phone.png" alt="Home screen on a phone" width="24%">
+  <img src="docs/list-phone.png" alt="A kid's list, with one item claimed" width="24%">
+  <img src="docs/list-phone-dark.png" alt="The same list in dark mode" width="24%">
+</p>
+
+Light or dark follows the device. The look is deliberately quiet: cream and evergreen, a serif for names, and one red for the year.
+
 - `Code.gs`: backend. Paste it into Apps Script.
 - `Index.html`: the app. Paste it into Apps Script, or host it on your own domain.
 - `dev/`: local tests and preview. You don't need these to deploy.
